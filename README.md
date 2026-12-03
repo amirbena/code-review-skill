@@ -74,6 +74,14 @@ GitHub on its own; posting is a separate, explicit request handled by
 `review-publish-github`. The v2 modes and options are gone; see the
 [migration guide](docs/migration-v2-to-v3.md).
 
+**Installed only one v2 Skill through the skills CLI?** `npx skills update`
+replaces it with the wrapper but does not install `review-core`, which the
+wrapper needs. From the release after v3.5.1, the wrapper then stops without
+reviewing and tells you to run
+`npx skills add amirbena/code-review-skills --skill review-core` (see
+[`docs/migration-v2-to-v3.md`](docs/migration-v2-to-v3.md#upgrading-a-standalone-v2-install)).
+Plugin installs carry every Skill and need no extra step.
+
 ## Safety
 
 - **Read-only.** No edits, commits, pushes, merges or branch changes.

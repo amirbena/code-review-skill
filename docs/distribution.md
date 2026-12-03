@@ -87,6 +87,28 @@ If in doubt, reinstall from the distribution repository. Installing
 successfully is never evidence that a path's update mechanism works; each
 update row above is verified only for the path and release pair stated.
 
+### Standalone upgrade from v2
+
+Evidence for [#891](https://github.com/amirbena/code-review-skill/issues/891).
+Run 2026-12-03 on macOS with `skills` 1.10.0 and Claude Code 2.1.332, in
+isolated `HOME` and project directories. Each install started from the
+published `v2.0.0` tree; the lock `ref` was then dropped to model a
+default-branch install, because a `ref`-pinned install is never updated.
+
+| Path | Result |
+| --- | --- |
+| skills CLI, only `local-code-review`: `npx skills update` | **reproduced**: the wrapper replaces v2, `review-core` is not installed |
+| skills CLI, only `github-pr-review`: `npx skills update` | **reproduced**: same |
+| same, candidate wrappers (a published v3.5.1 tree with the candidate `SKILL.md` files, served through the real updater under the same lock source) | **verified** in Claude Code: the old name stops, reviews nothing, writes nothing to GitHub and prints the `review-core` command |
+| then `npx skills add amirbena/code-review-skills --skill review-core` | **verified** in Claude Code: `local-code-review` reviews a local change; `github-pr-review` reviews PR 890 (`REVIEW CLEAN`) and posts nothing (review and comment counts unchanged) |
+| `npx skills update --discover` | reproduced: installs `review-core` and all other Skills, plus the universal agent directory |
+| Claude Code plugin, v2 to v3 upgrade | **unverified**: the isolated run installed v3.5.1 directly, so no v2 plugin was upgraded |
+| Codex (not installed here), Cursor, Copilot, Windows | **unverified** |
+| the published v3.5.1 wrapper text | the candidate text above is **not published** until the next release |
+
+Remaining extra step: standalone skills CLI users run the `review-core`
+install command once. The wrappers cannot install it, by design.
+
 ## Compatibility and verification
 
 **Verified** means exercised by a real run against the published

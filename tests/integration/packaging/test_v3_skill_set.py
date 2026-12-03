@@ -83,6 +83,17 @@ class CompatibilityWrapperTests(unittest.TestCase):
         self.assertIn("`review-publish-github`", text)
         self.assertNotIn("review-publish-github", _skill_md("local-code-review"))
 
+    def test_wrappers_stop_with_the_exact_install_step_when_review_core_is_missing(self) -> None:
+        """A standalone v2 install upgraded by `skills update` gets only the wrapper (#891)."""
+        for name in WRAPPERS:
+            text = _skill_md(name)
+            self.assertIn("npx skills add amirbena/code-review-skills --skill review-core", text, name)
+            self.assertIn("npx skills update --discover", text, name)
+            self.assertRegex(text, r"run no review", name)
+            self.assertRegex(text, r"write nothing to GitHub", name)
+            self.assertRegex(text, r"install nothing yourself", name)
+        self.assertIn("return the review unpublished", _skill_md("github-pr-review"))
+
     def test_review_core_stays_directly_invocable(self) -> None:
         text = _skill_md("review-core")
         self.assertIn("name: review-core", text)
