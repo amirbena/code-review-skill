@@ -18,5 +18,10 @@ This Skill never publishes on its own. Posting a review to GitHub happens
 only when the user explicitly asks for it in this conversation, and is
 handled by `review-publish-github`.
 
-Requires `review-core`; publishing also requires `review-publish-github`.
-If a required Skill is not installed, stop and ask the user to install it.
+Requires `review-core`. If it is not available, stop: run no review,
+write nothing to GitHub, and install nothing yourself. Tell the user to add
+it with `npx skills add amirbena/code-review-skills --skill review-core`
+(or `npx skills update --discover` for every Skill), then ask again.
+
+Publishing also requires `review-publish-github`; if only that is missing,
+return the review unpublished and give the same instruction for it.

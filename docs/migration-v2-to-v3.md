@@ -18,8 +18,8 @@ removals, §12 compatibility names).
   ([#851](https://github.com/amirbena/code-review-skill/issues/851)).
 - **Migrating is optional.** The approved #851 decision (ADR §12) keeps
   `local-code-review` and `github-pr-review` available under their v2.0.0
-  names as thin wrappers over `review-core`. They are planned for the
-  cutover and are not published yet. Backward compatibility covers the
+  names as thin wrappers over `review-core`. They ship in v3 and are
+  published. Backward compatibility covers the
   invocation names, not v2 behavior or machinery: the options and modes
   listed below are gone either way.
 - **Publishing still needs explicit authorization.** The `github-pr-review`
@@ -77,6 +77,21 @@ the model from the meaning of your request. There is no flag to type.
 Unchanged: P0 / P1 / P2 severity, the mechanical decision (any P0 or P1 is
 `CHANGES REQUIRED`, otherwise `REVIEW CLEAN`, and `REVIEW INCOMPLETE`
 overrides both), read-only operation, and "never invoked automatically".
+
+## Upgrading a standalone v2 install
+
+The skills CLI has no Skill-level dependency mechanism, so a standalone
+upgrade needs one extra step.
+
+| Installed through | After the normal update | Extra step |
+|---|---|---|
+| skills CLI, only `local-code-review` or `github-pr-review` | the wrapper replaces the v2 Skill; `review-core` is **not** installed | `npx skills add amirbena/code-review-skills --skill review-core` (or `npx skills update --discover`, which also adds every other Skill) |
+| plugin `code-review-skills@code-review-skills` | all eleven Skills ship in the plugin | none expected; the v2-to-v3 plugin upgrade itself is not verified (see [`distribution.md`](distribution.md#standalone-upgrade-from-v2)) |
+
+Until `review-core` is present, the old name stops without reviewing,
+writes nothing to GitHub and installs nothing itself; it prints the command
+above. Once `review-core` is installed, the old name completes a review.
+Publishing still needs `review-publish-github` and your explicit request.
 
 ## Staying on v2
 
