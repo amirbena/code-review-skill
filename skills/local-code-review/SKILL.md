@@ -17,4 +17,5 @@ restated here.
 Requires `review-core`. If it is not available, stop: run no review,
 write nothing to GitHub, and install nothing yourself. Tell the user to add
 it with `npx skills add amirbena/code-review-skills --skill review-core`
-(or `npx skills update --discover` for every Skill), then ask again.
+(`npx skills update --discover` also works but adds every other Skill), then
+ask again.

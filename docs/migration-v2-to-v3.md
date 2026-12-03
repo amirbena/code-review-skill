@@ -88,9 +88,11 @@ upgrade needs one extra step.
 | skills CLI, only `local-code-review` or `github-pr-review` | the wrapper replaces the v2 Skill; `review-core` is **not** installed | `npx skills add amirbena/code-review-skills --skill review-core` (or `npx skills update --discover`, which also adds every other Skill) |
 | plugin `code-review-skills@code-review-skills` | all eleven Skills ship in the plugin | none expected; the v2-to-v3 plugin upgrade itself is not verified (see [`distribution.md`](distribution.md#standalone-upgrade-from-v2)) |
 
-Until `review-core` is present, the old name stops without reviewing,
-writes nothing to GitHub and installs nothing itself; it prints the command
-above. Once `review-core` is installed, the old name completes a review.
+From the release after v3.5.1, until `review-core` is present, the old name
+stops without reviewing, writes nothing to GitHub and installs nothing
+itself; it prints the command above (v3.5.1 asks you to install
+`review-core` without naming a command). `--discover` also installs every
+other Skill and the universal agent directory. Once `review-core` is installed, the old name completes a review.
 Publishing still needs `review-publish-github` and your explicit request.
 
 ## Staying on v2
