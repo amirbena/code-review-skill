@@ -1,6 +1,6 @@
 ---
 name: review-security
-version: 3.5.1
+version: 3.5.2
 description: "Adds security depth to a code review: auth, injection, secrets, crypto, trust boundaries, dependencies. Use when a change touches those."
 ---
 

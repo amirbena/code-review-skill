@@ -18,6 +18,12 @@ automatically when the change reaches `main`. See
 _Nothing yet. New entries land here and move under a version heading at
 release time._
 
+## v3.5.2 — 2026-12-03
+
+### Fixed
+
+- Standalone `local-code-review` and `github-pr-review` installs now tell users the exact command to add `review-core` after a skills CLI upgrade (#892).
+
 ## v3.5.1 — 2026-11-17
 
 ### Fixed
